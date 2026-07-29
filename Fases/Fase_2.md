@@ -94,6 +94,14 @@
 > > [!tip] 💡 ¿Consola de Hyper-V o PowerShell Remoto?
 > > La consola de Hyper-V (`Conectar...`) siempre funciona, incluso si la red todavía no está bien configurada — es la única opción viable en los primeros pasos de esta fase, antes de fijar la IP. PowerShell Remoto es más cómodo (puedes copiar y pegar comandos largos desde tu propio editor) pero requiere que el conmutador interno ya esté operativo y el firewall lo permita. Si tienes dudas de cuál usar, empieza siempre por la consola de Hyper-V.
 
+> [!example] 🎬 Antes de empezar (todavía SIN grabar, y luego arranca)
+> Ya conoces el método desde los prerrequisitos, así que va solo el recordatorio:
+> 1. **Crea la entrada de apuntes** de esta fase (`v1-1-fase-2-preparacion-inicial-del-servidor.md`) con su estructura, vacía.
+> 2. **Léete los 5 pasos** del procedimiento enteros, para no atascarte a mitad del vídeo.
+> 3. Ten **OBS** listo y comprueba **pantalla y micrófono**.
+>
+> Cuando lo tengas: **arranca la grabación, preséntate y muestra tu identidad**. A partir de ahí, **todo queda grabado** — incluido cualquier paso previo de preparación que venga a continuación.
+
 > [!example] Paso 1: Renombrar el Equipo
 > Abre PowerShell **como Administrador** dentro de la VM (clic derecho sobre el icono de PowerShell → `Ejecutar como administrador`).
 >

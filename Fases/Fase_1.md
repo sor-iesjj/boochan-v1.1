@@ -145,6 +145,14 @@ Al terminar esta fase serás capaz de:
 > - **Si Hyper-V ya está activado** en el equipo (pregunta al profesor o comprueba si aparece "Administrador de Hyper-V" en el menú de inicio): perfecto, salta directamente al Paso 2.
 > - **Si no tienes permisos de administrador y Hyper-V no está activado:** no intentes saltarte los permisos. La solución pasa por que el departamento de informática del centro lo active de antemano en las imágenes de los equipos del aula, o que se use un equipo personal con permisos completos.
 
+> [!example] 🎬 Antes de empezar (todavía SIN grabar, y luego arranca)
+> Ya conoces el método desde los prerrequisitos, así que va solo el recordatorio:
+> 1. **Crea la entrada de apuntes** de esta fase (`v1-1-fase-1-infraestructura-virtual-local-hyper-v.md`) con su estructura, vacía.
+> 2. **Léete los 9 pasos** del procedimiento enteros, para no atascarte a mitad del vídeo.
+> 3. Ten **OBS** listo y comprueba **pantalla y micrófono**.
+>
+> Cuando lo tengas: **arranca la grabación, preséntate y muestra tu identidad**. A partir de ahí, **todo queda grabado** — incluido cualquier paso previo de preparación que venga a continuación.
+
 > [!example] Paso 1: Activar la característica Hyper-V (solo si NO está ya activada)
 > 1. Comprueba primero que tu Windows 11 es **Pro, Enterprise o Education**: `Configuración → Sistema → Acerca de` → mira el apartado "Especificaciones de Windows".
 > 2. Abre **`Panel de control → Programas → Activar o desactivar las características de Windows`** (o busca "Activar características de Windows" en el menú Inicio).

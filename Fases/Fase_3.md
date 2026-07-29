@@ -94,6 +94,14 @@
 > > ```
 > > Si los perfiles están `True` (activos, lo normal), necesitarás crear una regla específica para el puerto UDP de WireGuard, como verás en el Paso 2.
 
+> [!example] 🎬 Antes de empezar (todavía SIN grabar, y luego arranca)
+> Ya conoces el método desde los prerrequisitos, así que va solo el recordatorio:
+> 1. **Crea la entrada de apuntes** de esta fase (`v1-1-fase-3-conectividad-vpn-wireguard-para-windows.md`) con su estructura, vacía.
+> 2. **Léete los 4 pasos** del procedimiento enteros, para no atascarte a mitad del vídeo.
+> 3. Ten **OBS** listo y comprueba **pantalla y micrófono**.
+>
+> Cuando lo tengas: **arranca la grabación, preséntate y muestra tu identidad**. A partir de ahí, **todo queda grabado** — incluido cualquier paso previo de preparación que venga a continuación.
+
 > [!example] Al terminar: restringe el acceso administrativo remoto para que pase por el túnel
 > Una vez que el túnel VPN funcione y hayas comprobado el `ping 10.20.20.1`, aplica **Zero Trust**: restringe el Escritorio Remoto (o PowerShell Remoto) para que solo escuche en la interfaz del túnel, no en el conmutador interno directo.
 >

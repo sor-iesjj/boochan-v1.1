@@ -35,6 +35,14 @@ Para terminar el proyecto, debemos aplicar la filosofía **Zero Trust** (Confian
 
 ### 🛠️ Procedimiento Práctico de Hardening
 
+> [!example] 🎬 Antes de empezar (todavía SIN grabar, y luego arranca)
+> Ya conoces el método desde los prerrequisitos, así que va solo el recordatorio:
+> 1. **Crea la entrada de apuntes** de esta fase (`v1-1-auditoria-final-hardening-y-cierre-de-seguridad.md`) con su estructura, vacía.
+> 2. **Léete los 4 pasos** del procedimiento enteros, para no atascarte a mitad del vídeo.
+> 3. Ten **OBS** listo y comprueba **pantalla y micrófono**.
+>
+> Cuando lo tengas: **arranca la grabación, preséntate y muestra tu identidad**. A partir de ahí, **todo queda grabado** — incluido cualquier paso previo de preparación que venga a continuación.
+
 > [!example] Paso 1: Revisión del adaptador `Default Switch` del servidor
 > Antes de tocar el firewall, comprueba en Hyper-V Manager → tu VM `WindowsServer` → **Configuración → Adaptador de red** si tiene algún adaptador adicional conectado a `Default Switch` y, si lo tiene, si en algún momento configuraste reglas NAT de reenvío de puertos en el host (por ejemplo con `Add-NetNatStaticMapping` o `netsh interface portproxy`) para conectar por RDP desde el host durante el desarrollo.
 >
