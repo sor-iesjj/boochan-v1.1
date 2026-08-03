@@ -181,13 +181,13 @@
 > ```powershell
 > Add-Computer -DomainName "BOOCHANLAB.LOCAL" -Credential BOOCHANLAB\Administrator -Restart
 > ```
-> Te pedirá la contraseña del `Administrator` del dominio (`P@ssword2026!`) en una ventana emergente. Al confirmarla, la VM se une al dominio y se reinicia automáticamente.
+> Te pedirá la contraseña del `Administrator` del dominio (`P@ssw0rd`) en una ventana emergente. Al confirmarla, la VM se une al dominio y se reinicia automáticamente.
 >
 > **Opción B — Interfaz gráfica:**
 > 1. Abre **Configuración** (tecla `Windows + I`).
 > 2. Ve a **Cuentas** → **Acceso profesional o educativo** → **Conectar** → **"Unir este dispositivo a un dominio local de Active Directory"**.
 > 3. Introduce el nombre de dominio: `BOOCHANLAB.LOCAL`
-> 4. Introduce credenciales: `Administrator` y `P@ssword2026!`
+> 4. Introduce credenciales: `Administrator` y `P@ssw0rd`
 > 5. Si aparece el mensaje **"Bienvenido al dominio BOOCHANLAB"**, el proceso ha sido correcto.
 > 6. **Reinicia el equipo** cuando te lo pida. Este paso es obligatorio.
 >
@@ -201,7 +201,7 @@
 > En la pantalla de inicio de sesión de Windows, introduce las credenciales del usuario del dominio. Fíjate en el formato correcto:
 >
 > - **Usuario:** `BOOCHANLAB\user1`  *(el nombre NetBIOS del dominio, una barra invertida `\`, y el nombre de usuario)*
-> - **Contraseña:** `P@ssword2026!`
+> - **Contraseña:** `P@ssw0rd`
 >
 > > [!warning] ⚠️ La barra invertida `\`, no la barra normal `/`
 > > La barra invertida se escribe con la tecla que tiene el símbolo `\` en tu teclado (normalmente junto al `Intro` o junto al `0`). Si usas la barra normal `/`, no funcionará.
