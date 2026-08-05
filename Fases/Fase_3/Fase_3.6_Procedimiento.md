@@ -92,7 +92,7 @@
 > PersistentKeepalive = 25
 > ```
 >
-
+>
 > > [!danger] 🛑 Aquí NO va todavía una línea `DNS`
 > > Verás en muchos manuales una línea `DNS = 10.20.20.1` dentro de `[Interface]`. **Ahora sería un error.**
 > >
@@ -102,7 +102,7 @@
 > >
 > > La línea se añade en la **Fase 8**, cuando el cliente tenga que resolver nombres del dominio.
 > > Detalle: [[Fase_3.7_Resolucion_Problemas]].
-
+>
 > > [!important] 💡 ¿Y el `Endpoint`? Aquí es distinto a la versión cloud
 > > En BoochanV2/V3 el `Endpoint` era la IP pública del servidor en internet. Aquí, como todo vive dentro de Hyper-V, el `Endpoint` es simplemente la IP del **conmutador interno** del servidor: `10.10.10.10:51820`. El `PersistentKeepalive` sigue siendo una buena práctica a mantener (evita que ciertos firewalls o el propio sistema operativo den por "muerta" una conexión inactiva), aunque en una red local su necesidad real sea menor que atravesando el NAT de un proveedor cloud.
 
