@@ -85,8 +85,6 @@
 > [Interface]
 > PrivateKey = <SE_RELLENA_AUTOMÁTICAMENTE_por_WireGuard>
 > Address = 10.20.20.2/32
-> DNS = 10.20.20.1
-
 > [Peer]
 > PublicKey = <LLAVE_PÚBLICA_DEL_SERVIDOR_del_Paso_1>
 > AllowedIPs = 10.20.20.0/24
@@ -94,6 +92,17 @@
 > PersistentKeepalive = 25
 > ```
 >
+
+> > [!danger] 🛑 Aquí NO va todavía una línea `DNS`
+> > Verás en muchos manuales una línea `DNS = 10.20.20.1` dentro de `[Interface]`. **Ahora sería un error.**
+> >
+> > Esa línea le dice al cliente: *"mientras el túnel esté activo, pregunta los nombres al servidor"*. Tiene sentido **a partir de la Fase 4**, cuando el controlador de dominio levante su DNS interno.
+> >
+> > **Pero hoy, en `10.20.20.1` no hay ningún servidor DNS.** Si la pones y activas el túnel, las consultas se irán a un sitio donde no contesta nadie: **dejarás de navegar mientras la VPN esté conectada**. El síntoma despista — *"activo la VPN y se me cae internet"* — porque nada apunta al fichero que lo causó.
+> >
+> > La línea se añade en la **Fase 8**, cuando el cliente tenga que resolver nombres del dominio.
+> > Detalle: [[Fase_3.7_Resolucion_Problemas]].
+
 > > [!important] 💡 ¿Y el `Endpoint`? Aquí es distinto a la versión cloud
 > > En BoochanV2/V3 el `Endpoint` era la IP pública del servidor en internet. Aquí, como todo vive dentro de Hyper-V, el `Endpoint` es simplemente la IP del **conmutador interno** del servidor: `10.10.10.10:51820`. El `PersistentKeepalive` sigue siendo una buena práctica a mantener (evita que ciertos firewalls o el propio sistema operativo den por "muerta" una conexión inactiva), aunque en una red local su necesidad real sea menor que atravesando el NAT de un proveedor cloud.
 
