@@ -118,7 +118,7 @@ Frente a las versiones cloud, BoochanV1.1 comparte con BoochanV1 la misma ventaj
 
 ```
 BoochanV1.1/
-├── Manual_BoochanV1.1.md         ← este documento (punto de entrada)
+├── Manual_Bloque_2.1.md         ← este documento (punto de entrada)
 ├── Fases/
 │   ├── Fase_1.md … Fase_8.md     ← las 8 fases del itinerario
 │   ├── Auditoria_Final.md        ← cierre de seguridad (hardening con Firewall de Windows Defender)
