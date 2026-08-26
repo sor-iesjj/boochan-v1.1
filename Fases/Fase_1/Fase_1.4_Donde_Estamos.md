@@ -8,7 +8,7 @@
 ---
 
 > [!info] El Punto de Partida
-> No vienes de una fase anterior — esta es la base. En BoochanV2 y BoochanV3 alquilabas un servidor en la nube (Azure/AWS). En **BoochanV1.1** vas a construir el mismo servidor, pero **dentro de tu propio ordenador**, usando **Hyper-V**, la tecnología de virtualización que ya trae integrada Windows, para crear "ordenadores dentro del ordenador".
+> No vienes de una fase anterior — esta es la base. En Bloque 4 · Azure y Bloque 4 · AWS alquilabas un servidor en la nube (Azure/AWS). En **Bloque 3 (Windows en local)** vas a construir el mismo servidor, pero **dentro de tu propio ordenador**, usando **Hyper-V**, la tecnología de virtualización que ya trae integrada Windows, para crear "ordenadores dentro del ordenador".
 
 > [!warning] El Problema
 > No siempre hay presupuesto (ni conexión a Internet fiable en el aula) para tener una cuenta cloud por alumno. Además, entender cómo funciona la virtualización *local* — la que corre en tu propio hardware — es la base sobre la que luego se entiende la virtualización *en la nube*. Antes de "alquilar" un ordenador virtual a Microsoft o Amazon, tienes que entender cómo se crea uno tú mismo.

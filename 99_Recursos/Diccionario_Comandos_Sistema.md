@@ -1,9 +1,9 @@
 # 📚 Diccionario de Comandos del Sistema (PowerShell / AD DS / FSRM)
 
-Esta enciclopedia de bolsillo te servirá para entender "qué estás escribiendo" a lo largo de todas las fases del proyecto BoochanV1.1. Un administrador copia y pega; **un ingeniero entiende la sintaxis**.
+Esta enciclopedia de bolsillo te servirá para entender "qué estás escribiendo" a lo largo de todas las fases del proyecto Bloque 3 (Windows en local). Un administrador copia y pega; **un ingeniero entiende la sintaxis**.
 
 > [!info] Sobre este documento
-> Los cmdlets de PowerShell, Active Directory y FSRM son los mismos tanto si administras un dominio en un laboratorio local como en la nube — no cambian según dónde viva el servidor. Este diccionario está centrado en los comandos **de Windows Server**, la pieza que diferencia a BoochanV1.1 de su hermano BoochanV1 (Ubuntu + Samba). Para los comandos propios de la capa de virtualización local (crear VMs, conmutadores virtuales, checkpoints), consulta [[Comandos_y_Atajos_Hyper-V]].
+> Los cmdlets de PowerShell, Active Directory y FSRM son los mismos tanto si administras un dominio en un laboratorio local como en la nube — no cambian según dónde viva el servidor. Este diccionario está centrado en los comandos **de Windows Server**, la pieza que diferencia a Bloque 3 (Windows en local) de su hermano Bloque 2 (Ubuntu en local) (Ubuntu + Samba). Para los comandos propios de la capa de virtualización local (crear VMs, conmutadores virtuales, checkpoints), consulta [[Comandos_y_Atajos_Hyper-V]].
 
 ---
 
@@ -36,7 +36,7 @@ Esta enciclopedia de bolsillo te servirá para entender "qué estás escribiendo
 > **Sintaxis:** `Set-DnsClientServerAddress -InterfaceIndex [n] -ServerAddresses "[ip]"`
 
 > [!example] Ejemplo de uso (Fase 2):
-> - `Set-DnsClientServerAddress -InterfaceIndex 4 -ServerAddresses "127.0.0.1"`: Apunta el adaptador interno a sí mismo — preparación deliberada para cuando el rol AD DS instale el servicio DNS en la Fase 4. Es el mismo principio que `chattr +i /etc/resolv.conf` en BoochanV1: el Controlador de Dominio siempre se consulta a sí mismo.
+> - `Set-DnsClientServerAddress -InterfaceIndex 4 -ServerAddresses "127.0.0.1"`: Apunta el adaptador interno a sí mismo — preparación deliberada para cuando el rol AD DS instale el servicio DNS en la Fase 4. Es el mismo principio que `chattr +i /etc/resolv.conf` en Bloque 2 (Ubuntu en local): el Controlador de Dominio siempre se consulta a sí mismo.
 
 ### `Test-Connection` y `Resolve-DnsName`
 > **Descripción:** `Test-Connection` es el equivalente PowerShell de `ping` (con más opciones de salida estructurada). `Resolve-DnsName` es el equivalente de `nslookup`, muy usado para verificar los registros SRV de Kerberos.
@@ -78,7 +78,7 @@ Esta enciclopedia de bolsillo te servirá para entender "qué estás escribiendo
 ## 🛡️ 3. Active Directory Domain Services (AD DS)
 
 ### `Install-ADDSForest`
-> **Descripción:** Es el cmdlet que promociona el servidor a Controlador de Dominio, creando un bosque de Active Directory completamente nuevo. Es el equivalente Windows al `samba-tool domain provision` de BoochanV1, pero sin script externo: un único cmdlet nativo que orquesta la base de datos NTDS, Kerberos, el DNS integrado y el nivel funcional, todo con validaciones automáticas (`Test-ADDSForestInstallation`) antes de aplicar ningún cambio.
+> **Descripción:** Es el cmdlet que promociona el servidor a Controlador de Dominio, creando un bosque de Active Directory completamente nuevo. Es el equivalente Windows al `samba-tool domain provision` de Bloque 2 (Ubuntu en local), pero sin script externo: un único cmdlet nativo que orquesta la base de datos NTDS, Kerberos, el DNS integrado y el nivel funcional, todo con validaciones automáticas (`Test-ADDSForestInstallation`) antes de aplicar ningún cambio.
 > **Sintaxis:** `Install-ADDSForest -DomainName [realm] -DomainNetbiosName [netbios] -InstallDNS -SafeModeAdministratorPassword [pass] -Force`
 
 > [!example] Ejemplo de uso (Fase 4):
@@ -154,7 +154,7 @@ Esta enciclopedia de bolsillo te servirá para entender "qué estás escribiendo
 
 > [!example] Ejemplos de uso (Fase 7):
 > - `New-SmbShare -Name "Prueba3" -Path "C:\ShareData\Prueba3" -FullAccess "BOOCHANLAB\Policia" -FolderEnumerationMode AccessBased`: `AccessBased` hace que Windows compruebe, para cada usuario que consulta el recurso, si tiene permiso NTFS real — si no lo tiene, oculta la carpeta directamente del listado en vez de mostrarla y denegar el acceso al entrar.
-> - `Get-SmbShare -Name "Prueba3" | Select-Object Name, Path, FolderEnumerationMode`: Verifica el modo activo. Los cambios de `New-SmbShare`/`Set-SmbShare` se aplican de inmediato, sin reiniciar ningún servicio (a diferencia de `sudo systemctl restart samba-ad-dc` en BoochanV1).
+> - `Get-SmbShare -Name "Prueba3" | Select-Object Name, Path, FolderEnumerationMode`: Verifica el modo activo. Los cambios de `New-SmbShare`/`Set-SmbShare` se aplican de inmediato, sin reiniciar ningún servicio (a diferencia de `sudo systemctl restart samba-ad-dc` en Bloque 2 (Ubuntu en local)).
 
 ---
 

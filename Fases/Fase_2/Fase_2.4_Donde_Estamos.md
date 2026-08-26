@@ -14,7 +14,7 @@
 > A diferencia de Ubuntu (donde había que **purgar** Samba preinstalado), Windows Server no trae ningún servicio de directorio ni de archivos preinstalado que estorbe — el "problema" aquí es de otra naturaleza. El servidor tiene un nombre aleatorio que nadie reconocería en un log ni en una consulta DNS, no tiene IP fija en la red donde vivirá el dominio, y puede tener vulnerabilidades de seguridad sin parchear desde el día de creación de la imagen ISO.
 
 > [!success] Objetivo de esta Fase
-> **Identidad:** Renombrar el servidor a `WindowsServer`, el nombre que usará todo el proyecto BoochanV1.1. **Red:** Fijar la IP estática `10.10.10.10/24` en el adaptador conectado a `vSwitch-BOOCHANLAB`. **Higiene:** Aplicar Windows Update para partir de un sistema parcheado antes de instalar ningún rol crítico como AD DS (Fase 4).
+> **Identidad:** Renombrar el servidor a `WindowsServer`, el nombre que usará todo el proyecto Bloque 3 (Windows en local). **Red:** Fijar la IP estática `10.10.10.10/24` en el adaptador conectado a `vSwitch-BOOCHANLAB`. **Higiene:** Aplicar Windows Update para partir de un sistema parcheado antes de instalar ningún rol crítico como AD DS (Fase 4).
 
 > [!tip] Hoja de Ruta
 > 1. Conectar a la VM (consola de Hyper-V o PowerShell Remoto)

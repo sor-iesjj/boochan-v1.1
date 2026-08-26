@@ -38,7 +38,7 @@
 ### 🔓 Firewall Local: por qué aquí no hay "Security Group" que configurar
 
 > [!info] Sin NSG, sin Security Group... sin nada que abrir en un portal cloud
-> En BoochanV2 (Azure) y BoochanV3 (AWS) esta sección se dedicaba a abrir el puerto 51820/UDP en el firewall del proveedor cloud (NSG o Security Group). **En tu laboratorio local no existe ese firewall perimetral**: el conmutador interno de Hyper-V no filtra tráfico entre el host y las VMs que lo comparten, así que el paquete UDP de WireGuard llega sin obstáculos de un extremo a otro. No tienes ningún portal que abrir.
+> En Bloque 4 · Azure (Azure) y Bloque 4 · AWS (AWS) esta sección se dedicaba a abrir el puerto 51820/UDP en el firewall del proveedor cloud (NSG o Security Group). **En tu laboratorio local no existe ese firewall perimetral**: el conmutador interno de Hyper-V no filtra tráfico entre el host y las VMs que lo comparten, así que el paquete UDP de WireGuard llega sin obstáculos de un extremo a otro. No tienes ningún portal que abrir.
 >
 > > [!tip] 💡 Verificación rápida: ¿tiene Windows Server su propio firewall activo?
 > > Windows Server incluye el **Firewall de Windows Defender**, activo por defecto en los tres perfiles de red (Dominio, Privado, Público). A diferencia de Ubuntu (donde `ufw` viene desactivado de serie), aquí **sí** puede bloquear el tráfico entrante de WireGuard si no se abre una regla. Comprueba el estado:

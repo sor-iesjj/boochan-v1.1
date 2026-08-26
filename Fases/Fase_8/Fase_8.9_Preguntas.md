@@ -8,7 +8,7 @@
 ---
 
 > [!help] Preguntas Críticas (Autoevaluación)
-> 1. ¿Por qué en este proyecto el cliente Windows no necesita el túnel WireGuard para unirse al dominio, a diferencia de BoochanV2/V3?
+> 1. ¿Por qué en este proyecto el cliente Windows no necesita el túnel WireGuard para unirse al dominio, a diferencia de Bloque 4 (Azure y AWS)?
 > 2. ¿Qué sucede técnica y exactamente si hay más de 5 minutos de diferencia horaria entre cliente y servidor?
 > 3. ¿Para qué sirven las herramientas **RSAT** en esta infraestructura, y por qué necesitas el adaptador conectado a `Default Switch` para instalarlas?
 > 4. ¿Qué riesgo de seguridad existiría si, en lugar de un segundo adaptador conectado a `Default Switch`, hubieras usado un único adaptador de tipo "Externo" (*External Switch*) conectado directamente a la red física del centro?

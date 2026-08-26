@@ -34,7 +34,7 @@
 > > [!tip] 💡 ¿Qué hace este comando?
 > > - **`/inheritance:r`:** Elimina (r = remove) los permisos heredados de la carpeta padre. Sin este paso, cualquier permiso genérico del disco `C:` (como "Usuarios autenticados") seguiría dando acceso a todo el mundo, y la protección sería una ilusión.
 > > - **`/grant "Grupo:(OI)(CI)M"`:** Concede el permiso **M (Modify / Modificar)** al grupo indicado. `(OI)` significa *Object Inherit* (los archivos nuevos heredan el permiso) y `(CI)` significa *Container Inherit* (las subcarpetas nuevas también lo heredan) — es el equivalente exacto al `-d` (default/herencia) de `setfacl` en Linux.
-> > - **Carpeta `Prueba1`** no necesita este tratamiento: se deja con los permisos por defecto (accesible por `Usuarios del dominio`), igual que en BoochanV1.
+> > - **Carpeta `Prueba1`** no necesita este tratamiento: se deja con los permisos por defecto (accesible por `Usuarios del dominio`), igual que en Bloque 2 (Ubuntu en local).
 
 > [!example] Paso 2: Publicación de las Carpetas como Recursos SMB
 > A diferencia de Samba, aquí no editamos ningún archivo de texto (`smb.conf`): el propio cmdlet que crea el recurso compartido incluye el parámetro que activa ABE.

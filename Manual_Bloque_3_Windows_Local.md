@@ -1,9 +1,9 @@
-# 🚀 BoochanV1.1 — Infraestructura de Servidores Local sobre Hyper-V (Windows Server 2025 + AD DS nativo)
+# 🚀 Bloque 3 (Windows en local) — Infraestructura de Servidores Local sobre Hyper-V (Windows Server 2025 + AD DS nativo)
 
 > **Módulo:** Sistemas Operativos en Red (SOR) · 2.º Curso SMR
 > **Profesor:** Pedro Navarro Miralles · IES Jorge Juan (Alicante)
 > **Correo:** p.navarromiralles2@edu.gva.es
-> **Entorno:** Hyper-V (máquina virtual local, sin cuenta cloud) — hermana de BoochanV1 (VirtualBox/Ubuntu), adaptación local de BoochanV2 (Azure) y BoochanV3 (AWS)
+> **Entorno:** Hyper-V (máquina virtual local, sin cuenta cloud) — hermana de Bloque 2 (Ubuntu en local) (VirtualBox/Ubuntu), adaptación local de Bloque 4 · Azure (Azure) y Bloque 4 · AWS (AWS)
 > **RA cubiertos:** RA.01, RA.02, RA.03, RA.04, RA.05, RA.06
 > **⏱️ Tiempo estimado total:** ~13-14 horas repartidas en 9 sesiones (ver desglose por fase más abajo)
 
@@ -11,23 +11,23 @@
 
 ## ¿Qué es este proyecto?
 
-BoochanV1.1 es un itinerario práctico de **8 fases + auditoría final** en el que el alumno construye, desde cero y **dentro de su propio ordenador** (sin cuenta cloud, sin coste, sin depender de la conexión del aula), una infraestructura profesional completa: un servidor **Windows Server 2025** con **Controlador de Dominio (AD DS nativo)**, **VPN WireGuard**, **cuotas de disco (FSRM)**, **permisos avanzados (NTFS + Access-Based Enumeration)** y un **cliente Windows 11** integrado en el dominio — todo ello ejecutado como máquinas virtuales dentro de **Hyper-V**, la tecnología de virtualización que ya trae integrada Windows.
+Bloque 3 (Windows en local) es un itinerario práctico de **8 fases + auditoría final** en el que el alumno construye, desde cero y **dentro de su propio ordenador** (sin cuenta cloud, sin coste, sin depender de la conexión del aula), una infraestructura profesional completa: un servidor **Windows Server 2025** con **Controlador de Dominio (AD DS nativo)**, **VPN WireGuard**, **cuotas de disco (FSRM)**, **permisos avanzados (NTFS + Access-Based Enumeration)** y un **cliente Windows 11** integrado en el dominio — todo ello ejecutado como máquinas virtuales dentro de **Hyper-V**, la tecnología de virtualización que ya trae integrada Windows.
 
-Es la versión **100% Microsoft** del proyecto Boochan. La teoría, la estructura del itinerario y los conceptos son los mismos que en BoochanV1 (VirtualBox/Ubuntu), BoochanV2 (Azure) y BoochanV3 (AWS), pero aquí se sustituye Samba AD DC por el rol **AD DS nativo** de Windows Server, y VirtualBox por **Hyper-V**.
+Es la versión **100% Microsoft** del proyecto Boochan. La teoría, la estructura del itinerario y los conceptos son los mismos que en Bloque 2 (Ubuntu en local) (VirtualBox/Ubuntu), Bloque 4 · Azure (Azure) y Bloque 4 · AWS (AWS), pero aquí se sustituye Samba AD DC por el rol **AD DS nativo** de Windows Server, y VirtualBox por **Hyper-V**.
 
 ---
 
-## Relación con BoochanV1 (VirtualBox/Ubuntu)
+## Relación con Bloque 2 (Ubuntu en local) (VirtualBox/Ubuntu)
 
-BoochanV1.1 comparte con BoochanV1 el **mismo itinerario pedagógico completo**: mismo dominio Active Directory (`BOOCHANLAB` / `BOOCHANLAB.LOCAL`), misma VPN WireGuard, mismas cuotas de disco, mismos permisos avanzados con ocultación de carpetas, y el mismo cliente Windows 11 final integrado en el dominio. Un alumno que complete cualquiera de las dos versiones ha aprendido exactamente los mismos conceptos de administración de sistemas en red — solo cambia el fabricante y la implementación técnica de cada pieza.
+Bloque 3 (Windows en local) comparte con Bloque 2 (Ubuntu en local) el **mismo itinerario pedagógico completo**: mismo dominio Active Directory (`BOOCHANLAB` / `BOOCHANLAB.LOCAL`), misma VPN WireGuard, mismas cuotas de disco, mismos permisos avanzados con ocultación de carpetas, y el mismo cliente Windows 11 final integrado en el dominio. Un alumno que complete cualquiera de las dos versiones ha aprendido exactamente los mismos conceptos de administración de sistemas en red — solo cambia el fabricante y la implementación técnica de cada pieza.
 
-La diferencia de fondo es que BoochanV1 usa **Samba AD DC sobre Ubuntu Server**, una reimplementación de código abierto de Active Directory que exige ensamblar manualmente piezas independientes (`samba-tool`, `winbind` como traductor SID↔UID/GID, Loop Devices para las cuotas, `setfacl` + Access Based Enumeration emulada en `smb.conf`). BoochanV1.1 usa el **producto original de Microsoft**: el rol AD DS se promociona con un único cmdlet nativo (`Install-ADDSForest`), no hace falta ningún traductor de identidades porque usuarios, sistema de archivos y controlador de dominio hablan el mismo idioma (SID) de principio a fin, las cuotas se aplican directamente sobre NTFS con FSRM sin discos virtuales de por medio, y Access-Based Enumeration es una función nativa del recurso SMB en lugar de una imitación. Ninguna de las dos filosofías es "mejor" en abstracto: Samba es gratuito y corre sobre Linux; AD DS requiere licencia de Windows Server pero ofrece una experiencia mucho más asistida y con menos piezas artesanales que puedan fallar a medio camino.
+La diferencia de fondo es que Bloque 2 (Ubuntu en local) usa **Samba AD DC sobre Ubuntu Server**, una reimplementación de código abierto de Active Directory que exige ensamblar manualmente piezas independientes (`samba-tool`, `winbind` como traductor SID↔UID/GID, Loop Devices para las cuotas, `setfacl` + Access Based Enumeration emulada en `smb.conf`). Bloque 3 (Windows en local) usa el **producto original de Microsoft**: el rol AD DS se promociona con un único cmdlet nativo (`Install-ADDSForest`), no hace falta ningún traductor de identidades porque usuarios, sistema de archivos y controlador de dominio hablan el mismo idioma (SID) de principio a fin, las cuotas se aplican directamente sobre NTFS con FSRM sin discos virtuales de por medio, y Access-Based Enumeration es una función nativa del recurso SMB en lugar de una imitación. Ninguna de las dos filosofías es "mejor" en abstracto: Samba es gratuito y corre sobre Linux; AD DS requiere licencia de Windows Server pero ofrece una experiencia mucho más asistida y con menos piezas artesanales que puedan fallar a medio camino.
 
-También cambia el hipervisor: BoochanV1 usa **VirtualBox** (Red Solo Anfitrión, snapshots), mientras que BoochanV1.1 usa **Hyper-V**, la virtualización que trae Windows 11 Pro/Enterprise/Education integrada de fábrica (conmutadores virtuales, checkpoints). El concepto — un hipervisor de tipo "hosted" repartiendo los recursos del propio portátil entre el host y las VMs — es idéntico en ambos casos.
+También cambia el hipervisor: Bloque 2 (Ubuntu en local) usa **VirtualBox** (Red Solo Anfitrión, snapshots), mientras que Bloque 3 (Windows en local) usa **Hyper-V**, la virtualización que trae Windows 11 Pro/Enterprise/Education integrada de fábrica (conmutadores virtuales, checkpoints). El concepto — un hipervisor de tipo "hosted" repartiendo los recursos del propio portátil entre el host y las VMs — es idéntico en ambos casos.
 
-## Relación con BoochanV2 (Azure) y BoochanV3 (AWS)
+## Relación con Bloque 4 · Azure (Azure) y Bloque 4 · AWS (AWS)
 
-Frente a las versiones cloud, BoochanV1.1 comparte con BoochanV1 la misma ventaja de fondo: **no hay proveedor, no hay factura, no hay cuenta que crear ni credencial que perder**. El alumno es "el superordenador": Hyper-V reparte la RAM y CPU de su propio portátil entre el host (Windows 11) y dos VMs (servidor Windows Server + cliente Windows 11), conectadas por un conmutador virtual interno aislado de la red del instituto. No hay Security Group ni NSG que abrir — el filtrado de tráfico se hace *dentro* del propio servidor con el Firewall de Windows Defender, como se ve en la Auditoría Final. Es la opción preferible cuando no hay presupuesto para una cuenta cloud por alumno, cuando la conexión del aula no es fiable, o como primer contacto con virtualización antes de dar el salto a la nube.
+Frente a las versiones cloud, Bloque 3 (Windows en local) comparte con Bloque 2 (Ubuntu en local) la misma ventaja de fondo: **no hay proveedor, no hay factura, no hay cuenta que crear ni credencial que perder**. El alumno es "el superordenador": Hyper-V reparte la RAM y CPU de su propio portátil entre el host (Windows 11) y dos VMs (servidor Windows Server + cliente Windows 11), conectadas por un conmutador virtual interno aislado de la red del instituto. No hay Security Group ni NSG que abrir — el filtrado de tráfico se hace *dentro* del propio servidor con el Firewall de Windows Defender, como se ve en la Auditoría Final. Es la opción preferible cuando no hay presupuesto para una cuenta cloud por alumno, cuando la conexión del aula no es fiable, o como primer contacto con virtualización antes de dar el salto a la nube.
 
 ---
 
@@ -64,11 +64,11 @@ Frente a las versiones cloud, BoochanV1.1 comparte con BoochanV1 la misma ventaj
 
 **[Fase 3 — Conectividad VPN (WireGuard para Windows)](Fases/Fase_3.md):** se instala WireGuard para Windows (con su propio Tunnel Service) aunque el conmutador interno ya esté aislado por diseño — el objetivo es pedagógico: aprender a construir y verificar un túnel VPN cifrado punto a punto, y al final restringir el Escritorio Remoto para que solo pase por el túnel (`10.20.20.0/24`).
 
-**[Fase 4 — Aprovisionamiento del Dominio (AD DS nativo)](Fases/Fase_4.md):** un único cmdlet, `Install-ADDSForest`, sustituye por completo al script `provision_boochan.sh` de BoochanV1: instala la base de datos NTDS, configura Kerberos, activa el DNS integrado y el nivel funcional `Win2025`, sin script externo ni repositorio Git que clonar. Se provisiona el dominio `BOOCHANLAB.LOCAL` (NetBIOS `BOOCHANLAB`).
+**[Fase 4 — Aprovisionamiento del Dominio (AD DS nativo)](Fases/Fase_4.md):** un único cmdlet, `Install-ADDSForest`, sustituye por completo al script `provision_boochan.sh` de Bloque 2 (Ubuntu en local): instala la base de datos NTDS, configura Kerberos, activa el DNS integrado y el nivel funcional `Win2025`, sin script externo ni repositorio Git que clonar. Se provisiona el dominio `BOOCHANLAB.LOCAL` (NetBIOS `BOOCHANLAB`).
 
 **[Fase 5 — Gestión de Identidades (Usuarios y Grupos)](Fases/Fase_5.md):** se crean las OUs `Departamentos`/`Policia`/`Bomberos`, los grupos de seguridad `Policia` y `Bomberos`, y los usuarios `user1` y `user2` con `New-ADUser`/`New-ADGroup`. La simplificación clave: no existe ningún paso equivalente a `winbind` — los usuarios de AD ya son objetos nativos del mismo ecosistema que NTFS, sin traducción de identidades.
 
-**[Fase 6 — Almacenamiento con Cuotas (FSRM)](Fases/Fase_6.md):** se instala el rol **FSRM** y se aplican cuotas físicas de 5 GB directamente sobre dos carpetas NTFS reales (`C:\ShareData\Prueba1` y `C:\ShareData\Prueba3`) con `New-FsrmQuotaTemplate`/`New-FsrmQuota`, sin crear ningún disco virtual (Loop Device) como en BoochanV1 — ni riesgo de romper el arranque por un `fstab` mal escrito.
+**[Fase 6 — Almacenamiento con Cuotas (FSRM)](Fases/Fase_6.md):** se instala el rol **FSRM** y se aplican cuotas físicas de 5 GB directamente sobre dos carpetas NTFS reales (`C:\ShareData\Prueba1` y `C:\ShareData\Prueba3`) con `New-FsrmQuotaTemplate`/`New-FsrmQuota`, sin crear ningún disco virtual (Loop Device) como en Bloque 2 (Ubuntu en local) — ni riesgo de romper el arranque por un `fstab` mal escrito.
 
 **[Fase 7 — Seguridad Avanzada (NTFS + ABE)](Fases/Fase_7.md):** se rompe la herencia de permisos de `Prueba3` con `icacls /inheritance:r` y se concede acceso exclusivo al grupo `Policia` con herencia `(OI)(CI)`, y se activa **Access-Based Enumeration nativa** (`New-SmbShare -FolderEnumerationMode AccessBased`) — no una imitación como en Samba, sino la función real de Windows Server, sin tocar ningún archivo de configuración.
 
@@ -80,7 +80,7 @@ Frente a las versiones cloud, BoochanV1.1 comparte con BoochanV1 la misma ventaj
 
 ## 📊 Datos clave del proyecto
 
-| Concepto | Valor en BoochanV1.1 |
+| Concepto | Valor en Bloque 3 (Windows en local) |
 | :--- | :--- |
 | **Nombre NetBIOS** | `BOOCHANLAB` |
 | **Realm (dominio completo)** | `BOOCHANLAB.LOCAL` |
@@ -99,7 +99,7 @@ Frente a las versiones cloud, BoochanV1.1 comparte con BoochanV1 la misma ventaj
 
 ## ⚖️ Comparativa breve: Samba AD DC (V1) vs. AD DS nativo (V1.1)
 
-| Concepto en BoochanV1 (Samba/Ubuntu) | Equivalente en BoochanV1.1 (AD DS/Windows Server) |
+| Concepto en Bloque 2 (Ubuntu en local) (Samba/Ubuntu) | Equivalente en Bloque 3 (Windows en local) (AD DS/Windows Server) |
 | :--- | :--- |
 | Samba AD DC (`samba-tool domain provision`) | **AD DS nativo** (`Install-ADDSForest`) |
 | Script externo `provision_boochan.sh` | Cmdlet nativo único, sin script ni repositorio externo |
@@ -117,7 +117,7 @@ Frente a las versiones cloud, BoochanV1.1 comparte con BoochanV1 la misma ventaj
 ## 📂 Estructura de la carpeta
 
 ```
-BoochanV1.1/
+Bloque 3 (Windows en local)/
 ├── Manual_Bloque_2.1.md         ← este documento (punto de entrada)
 ├── Fases/
 │   ├── Fase_1.md … Fase_8.md     ← las 8 fases del itinerario
@@ -125,7 +125,7 @@ BoochanV1.1/
 │   └── Solucionario/             ← respuestas y retos resueltos (1 por fase)
 └── 99_Recursos/
     ├── Diccionario_Comandos_Sistema.md    ← comandos PowerShell / AD DS / FSRM
-    ├── Comandos_y_Atajos_Hyper-V.md       ← específico de BoochanV1.1
+    ├── Comandos_y_Atajos_Hyper-V.md       ← específico de Bloque 3 (Windows en local)
     └── Guía_Errores_y_Resolución.md       ← catálogo de errores por fase
 ```
 

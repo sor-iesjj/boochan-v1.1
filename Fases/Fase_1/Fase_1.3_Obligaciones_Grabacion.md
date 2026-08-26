@@ -24,12 +24,12 @@
 
 Al terminar esta fase serás capaz de:
 
-- [ ] Explicar la diferencia entre virtualizar en la nube (BoochanV2/V3) y virtualizar en local con Hyper-V.
+- [ ] Explicar la diferencia entre virtualizar en la nube (Bloque 4 (Azure y AWS)) y virtualizar en local con Hyper-V.
 - [ ] Comprobar los requisitos de tu equipo (edición de Windows 11 y virtualización por hardware) y activar la característica Hyper-V.
 - [ ] Crear una máquina virtual dimensionada de forma realista para un portátil de aula.
 - [ ] Configurar **dos conmutadores virtuales (vSwitches)** distintos en Hyper-V y explicar para qué sirve cada uno.
 - [ ] Instalar Windows Server 2025 desde cero, incluyendo una **IP estática** en la red interna.
-- [ ] Conocer el nombre de dominio (`BOOCHANLAB.LOCAL`) que usará todo el proyecto BoochanV1.1.
+- [ ] Conocer el nombre de dominio (`BOOCHANLAB.LOCAL`) que usará todo el proyecto Bloque 3 (Windows en local).
 - [ ] Verificar que la VM arranca, tiene red y responde a `ping` desde tu propio ordenador (el host).
 
 ---

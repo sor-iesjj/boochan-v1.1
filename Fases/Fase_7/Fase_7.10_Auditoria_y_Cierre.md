@@ -8,7 +8,7 @@
 ---
 
 > [!caution] 🛑 Auditoría de Seguridad (RA.04)
-> **Peligro:** Si no usas herencia `(OI)(CI)` al conceder el permiso NTFS, los archivos que cree un usuario del grupo `Policia` no podrán ser editados por sus compañeros del mismo grupo, generando tickets de soporte constantes — exactamente el mismo riesgo que en BoochanV1 al olvidar el flag `-d` de `setfacl`.
+> **Peligro:** Si no usas herencia `(OI)(CI)` al conceder el permiso NTFS, los archivos que cree un usuario del grupo `Policia` no podrán ser editados por sus compañeros del mismo grupo, generando tickets de soporte constantes — exactamente el mismo riesgo que en Bloque 2 (Ubuntu en local) al olvidar el flag `-d` de `setfacl`.
 
 > [!success] 🏁 Punto de Control (Antes de seguir)
 > - [ ] Comprueba con `icacls "C:\ShareData\Prueba3"` que el permiso del grupo `Policia` está aplicado con herencia `(OI)(CI)`.

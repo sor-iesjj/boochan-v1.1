@@ -6,7 +6,7 @@
 
 Para terminar el proyecto, debemos aplicar la filosofía **Zero Trust** (Confianza Cero). Hasta ahora, hemos priorizado que todo funcione: hemos dejado el servidor accesible desde cualquier interfaz de red para facilitar la configuración inicial. Un administrador profesional, una vez terminado el trabajo, debe "cerrar el castillo" y solo permitir el paso a quien esté dentro de la muralla — en este proyecto, eso significa la red del conmutador `vSwitch-BOOCHANLAB` (`10.10.10.0/24`) y el túnel VPN de administración (`10.20.20.0/24`).
 
-> [!info] Diferencia con BoochanV2/V3
+> [!info] Diferencia con Bloque 4 (Azure y AWS)
 > En los proyectos en la nube (Azure/AWS), este hardening se hacía **fuera** del servidor, restringiendo el Grupo de Seguridad (NSG/Security Group) del proveedor cloud. Aquí no existe ese firewall externo gestionado por un proveedor: **Hyper-V no filtra el tráfico entre las VMs conectadas a un mismo conmutador virtual**, así que el filtrado tiene que hacerse **dentro** del propio Windows Server, con su firewall local nativo: el **Firewall de Windows Defender con Seguridad Avanzada**.
 
 ### 📖 Diccionario de Conceptos Clave
@@ -80,7 +80,7 @@ Para terminar el proyecto, debemos aplicar la filosofía **Zero Trust** (Confian
 > ```
 >
 > > [!tip] 💡 ¿Por qué restringir por puerto y por origen en vez de solo por origen?
-> > En BoochanV1 (Linux/`ufw`) autorizábamos rangos enteros porque `ufw` con `deny incoming` por defecto ya bloqueaba todo lo demás, y mantener una lista de puertos de dominio era una fuente de errores. En Windows Server, el Firewall de Windows Defender ya trae **reglas predefinidas por grupo de servicio** (el grupo "Active Directory Domain Services", visible en `wf.msc`) que cubren automáticamente los puertos correctos; aquí las reconstruimos explícitamente para que el alumno vea qué puertos concretos usa AD DS (88 Kerberos, 53 DNS, 389 LDAP, 445 SMB, 636 LDAPS, 3268/3269 Catálogo Global, RPC dinámico). El resultado final es equivalente en espíritu al `ufw allow from 10.10.10.0/24` de BoochanV1: solo la red del laboratorio y la VPN pueden hablar con los servicios de dominio del servidor, todo lo demás queda bloqueado por la política `DefaultInboundAction Block`.
+> > En Bloque 2 (Ubuntu en local) (Linux/`ufw`) autorizábamos rangos enteros porque `ufw` con `deny incoming` por defecto ya bloqueaba todo lo demás, y mantener una lista de puertos de dominio era una fuente de errores. En Windows Server, el Firewall de Windows Defender ya trae **reglas predefinidas por grupo de servicio** (el grupo "Active Directory Domain Services", visible en `wf.msc`) que cubren automáticamente los puertos correctos; aquí las reconstruimos explícitamente para que el alumno vea qué puertos concretos usa AD DS (88 Kerberos, 53 DNS, 389 LDAP, 445 SMB, 636 LDAPS, 3268/3269 Catálogo Global, RPC dinámico). El resultado final es equivalente en espíritu al `ufw allow from 10.10.10.0/24` de Bloque 2 (Ubuntu en local): solo la red del laboratorio y la VPN pueden hablar con los servicios de dominio del servidor, todo lo demás queda bloqueado por la política `DefaultInboundAction Block`.
 >
 > > [!note] 💡 El puerto de WireGuard queda abierto "a todos" a propósito
 > > El puerto `51820/udp` debe seguir aceptando conexiones desde cualquier origen: es la puerta por la que el túnel VPN establece la conexión inicial. Una vez dentro del túnel, el tráfico ya viaja cifrado y autenticado con clave pública — por eso es seguro dejarlo abierto, a diferencia de SMB o RDP en claro.
@@ -118,7 +118,7 @@ Para terminar el proyecto, debemos aplicar la filosofía **Zero Trust** (Confian
 ---
 
 ### ❓ Preguntas Críticas de Cierre
-1. ¿Por qué en este proyecto el hardening final se hace con el Firewall de Windows Defender dentro del servidor, y no con un firewall externo como en BoochanV2/V3?
+1. ¿Por qué en este proyecto el hardening final se hace con el Firewall de Windows Defender dentro del servidor, y no con un firewall externo como en Bloque 4 (Azure y AWS)?
 2. ¿Qué diferencia de seguridad hay entre dejar el puerto `51820/udp` abierto "a cualquiera" y dejar el puerto `445` (SMB) abierto "a cualquiera"? ¿Por qué el primero es aceptable y el segundo no?
 3. Si después de aplicar `DefaultInboundAction Block` ya no puedes conectar por RDP al servidor, ¿qué es lo primero que deberías comprobar sobre tu propia conexión?
 4. ¿Qué significa que un servidor esté "bastionado" (*Hardened*)?

@@ -1,6 +1,6 @@
 # 🖥️ Comandos y Atajos de Hyper-V
 
-Esta guía no existe en BoochanV2 (Azure) ni en BoochanV3 (AWS), porque allí la "máquina" ya viene creada por el proveedor cloud. En **BoochanV1.1 tú eres quien crea, configura y administra el hipervisor**, así que necesitas dominar la interfaz de Hyper-V Manager tanto como los cmdlets de PowerShell y Active Directory. Úsala como referencia rápida a lo largo de las Fases 1 y 8 (creación de VMs) y en cualquier momento que necesites un checkpoint de seguridad.
+Esta guía no existe en Bloque 4 · Azure (Azure) ni en Bloque 4 · AWS (AWS), porque allí la "máquina" ya viene creada por el proveedor cloud. En **Bloque 3 (Windows en local) tú eres quien crea, configura y administra el hipervisor**, así que necesitas dominar la interfaz de Hyper-V Manager tanto como los cmdlets de PowerShell y Active Directory. Úsala como referencia rápida a lo largo de las Fases 1 y 8 (creación de VMs) y en cualquier momento que necesites un checkpoint de seguridad.
 
 > [!info] Interfaz gráfica, no terminal
 > A diferencia del resto del Diccionario de Comandos (que son órdenes de texto de PowerShell), la mayoría de las acciones de esta guía se hacen con el **Administrador de Hyper-V** (Hyper-V Manager), la ventana principal del programa. Se indican las rutas de menú tal como aparecen en Windows Server 2025 / Windows 11 — en versiones distintas el texto exacto puede variar ligeramente, pero la ubicación es la misma. Muchas acciones también tienen su equivalente en PowerShell con el módulo `Hyper-V`, indicado entre paréntesis.
@@ -12,7 +12,7 @@ Esta guía no existe en BoochanV2 (Azure) ni en BoochanV3 (AWS), porque allí la
 ### Crear una máquina virtual nueva
 > **Ruta:** `Administrador de Hyper-V → [tu equipo] → Nuevo → Máquina virtual...`
 
-> [!example] Valores usados en BoochanV1.1 (Fase 1 y Fase 8)
+> [!example] Valores usados en Bloque 3 (Windows en local) (Fase 1 y Fase 8)
 > | VM | Generación | RAM | vCPU | Disco (VHDX dinámico) | Uso |
 > | :--- | :--- | :--- | :--- | :--- | :--- |
 > | `WindowsServer` | Generación 2 | 4096 MB | 2 | 64 GB | Controlador de Dominio (AD DS) |
@@ -33,7 +33,7 @@ Esta guía no existe en BoochanV2 (Azure) ni en BoochanV3 (AWS), porque allí la
 ### Montar/desmontar una ISO en la unidad de DVD virtual
 > **Ruta:** `Configuración de la VM → Unidad de DVD` → `Imagen: [Examinar...]`
 
-> [!example] Uso en BoochanV1.1
+> [!example] Uso en Bloque 3 (Windows en local)
 > - Fase 1: montar la ISO de Windows Server 2025 (evaluación, Centro de evaluación de Microsoft) para instalar el servidor.
 > - Fase 8: montar la ISO de Windows 11 para instalar la VM cliente.
 > - Al terminar la instalación, puedes desmontar la ISO manualmente (`Ninguno`) o dejarla montada — a diferencia de VirtualBox, Hyper-V no la expulsa automáticamente.
@@ -42,7 +42,7 @@ Esta guía no existe en BoochanV2 (Azure) ni en BoochanV3 (AWS), porque allí la
 
 ## 🌐 2. Redes: `Default Switch` y Conmutador Interno
 
-Esta es la parte más importante y la que más errores genera en BoochanV1.1. Repásala junto con la Fase 1.
+Esta es la parte más importante y la que más errores genera en Bloque 3 (Windows en local). Repásala junto con la Fase 1.
 
 ### Habilitar y configurar un adaptador de red de una VM
 > **Ruta:** Selecciona la VM (apagada, o en caliente para algunos cambios) → `Configuración → Adaptador de red` (o `Agregar hardware → Adaptador de red` para añadir uno nuevo)
@@ -56,7 +56,7 @@ Esta es la parte más importante y la que más errores genera en BoochanV1.1. Re
 ### Crear o editar un conmutador virtual
 > **Ruta:** `Administrador de Hyper-V → panel derecho → Administrador de conmutadores virtuales...`
 
-> [!example] Configuración de `vSwitch-BOOCHANLAB` en BoochanV1.1 (Fase 1)
+> [!example] Configuración de `vSwitch-BOOCHANLAB` en Bloque 3 (Windows en local) (Fase 1)
 > 1. Selecciona el tipo **`Interno` (Internal)** — no `Externo` (que expondría la VM a la red física del instituto) ni `Privado` (que ni siquiera dejaría participar al host).
 > 2. Nombre **EXACTO**: `vSwitch-BOOCHANLAB` — todas las fases siguientes y la VM cliente usan este mismo nombre; un error de tecleo aquí rompe la coherencia de todo el proyecto.
 > 3. Pulsa `Aplicar` y `Aceptar`. Windows crea automáticamente en el **host** un adaptador nuevo `vEthernet (vSwitch-BOOCHANLAB)`.
@@ -82,13 +82,13 @@ Esta es la parte más importante y la que más errores genera en BoochanV1.1. Re
 
 ## 📸 3. Checkpoints (instantáneas)
 
-Los checkpoints son la red de seguridad de BoochanV1.1: te permiten volver atrás si rompes algo en una fase, sin repetir toda la práctica desde cero. Hyper-V los llama "Puntos de comprobación" (Checkpoints); es el mismo concepto que un snapshot de VirtualBox.
+Los checkpoints son la red de seguridad de Bloque 3 (Windows en local): te permiten volver atrás si rompes algo en una fase, sin repetir toda la práctica desde cero. Hyper-V los llama "Puntos de comprobación" (Checkpoints); es el mismo concepto que un snapshot de VirtualBox.
 
 ### Crear un checkpoint
 > **Ruta:** Selecciona la VM → panel derecho → `Punto de comprobación` (o clic derecho sobre la VM → `Punto de comprobación`)
 > **PowerShell:** `Checkpoint-VM -Name "WindowsServer" -SnapshotName "Fase4-DominioProvisionado"`
 
-> [!tip] 💡 Cuándo tomar un checkpoint en BoochanV1.1
+> [!tip] 💡 Cuándo tomar un checkpoint en Bloque 3 (Windows en local)
 > - Justo después de terminar la **Fase 1** (VM instalada y con red verificada) — así nunca tienes que reinstalar Windows Server desde cero.
 > - Justo después de terminar la **Fase 4** (dominio promocionado con `Install-ADDSForest`) — es el paso más largo y más propenso a fallos; si algo se rompe en la Fase 5, 6 o 7, puedes volver aquí sin re-promocionar el dominio.
 > - Antes de cualquier paso marcado como `⚠️ crítico` en las tablas de troubleshooting de las fases (por ejemplo, antes de aplicar `DefaultInboundAction Block` en la Auditoría Final).

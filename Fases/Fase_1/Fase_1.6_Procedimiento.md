@@ -39,7 +39,7 @@
 
 > [!example] Paso 2: Descarga de la ISO de Windows Server 2025
 > 1. Entra en el **Centro de evaluación de Microsoft** (`microsoft.com/es-es/evalcenter`) y busca **Windows Server 2025**.
-> 2. Descarga la **ISO de evaluación (180 días)** en español — es totalmente funcional y suficiente para todo el itinerario BoochanV1.1.
+> 2. Descarga la **ISO de evaluación (180 días)** en español — es totalmente funcional y suficiente para todo el itinerario Bloque 3 (Windows en local).
 > 3. Guarda el archivo `.iso` descargado en una carpeta que recuerdes (por ejemplo, `Descargas` o una carpeta específica del proyecto). Pesa varios GB — la descarga puede tardar según la conexión del aula.
 >
 > > [!warning] ⚠️ No confundas Windows Server con Windows 11
@@ -90,7 +90,7 @@
 > | **Número de procesadores virtuales** | `2 vCPU` | Suficiente para instalación y prácticas de AD DS; no bloquea al host |
 >
 > > [!important] 💡 Nota de dimensionado: por qué 4 GB de RAM y 64 GB de disco, y no menos
-> > A diferencia de BoochanV1 (Ubuntu, que empezaba con 2 GB), aquí partimos de **4096 MB** desde el primer momento porque Windows Server 2025 con Desktop Experience, más el rol AD DS que instalarás en una fase posterior, se queda corto de forma casi inmediata con menos memoria — te ahorras tener que subirla a mitad de itinerario. El disco de **64 GB** también es mayor que en la versión Ubuntu (que usaba 20 GB): la propia instalación de Windows Server con interfaz gráfica ocupa bastante más que un Ubuntu Server headless, y hay que dejar margen para actualizaciones y roles.
+> > A diferencia de Bloque 2 (Ubuntu en local) (Ubuntu, que empezaba con 2 GB), aquí partimos de **4096 MB** desde el primer momento porque Windows Server 2025 con Desktop Experience, más el rol AD DS que instalarás en una fase posterior, se queda corto de forma casi inmediata con menos memoria — te ahorras tener que subirla a mitad de itinerario. El disco de **64 GB** también es mayor que en la versión Ubuntu (que usaba 20 GB): la propia instalación de Windows Server con interfaz gráfica ocupa bastante más que un Ubuntu Server headless, y hay que dejar margen para actualizaciones y roles.
 > > Si tu equipo del aula tiene 8 GB de RAM totales o menos, cierra el resto de aplicaciones (navegador, editor...) antes de encender esta VM — 4 GB dedicados a la VM más el propio Windows 11 del host puede ir muy justo en un equipo de 8 GB.
 > > Podrás ajustar la RAM más adelante apagando la VM y editando `Configuración → Memoria` — Hyper-V, igual que VirtualBox, no permite cambiar la memoria de inicio con la VM encendida (salvo que actives memoria dinámica, algo que no usamos en este itinerario para mantener el comportamiento predecible).
 
@@ -147,7 +147,7 @@
 > [!example] Paso 8: El dominio de todo el proyecto — `BOOCHANLAB.LOCAL`
 > No hace falta ejecutar ningún comando todavía: esta es solo información que debes **anotar y recordar**, porque la usarás en la Fase 2 y sobre todo al aprovisionar el rol AD DS.
 >
-> | Concepto | Valor en BoochanV1.1 |
+> | Concepto | Valor en Bloque 3 (Windows en local) |
 > | :--- | :--- |
 > | **Nombre NetBIOS** | `BOOCHANLAB` |
 > | **Realm (dominio completo)** | `BOOCHANLAB.LOCAL` |
@@ -179,7 +179,7 @@
 >    Deberías recibir respuesta. Esto confirma que el conmutador interno funciona: tu ordenador y la VM se ven entre sí, de forma aislada de la red del instituto.
 >
 > > [!success] ✅ Si los tres pings responden, la Fase 1 está completa
-> > VM arrancada + IP correcta en las dos tarjetas + salida a Internet + ping desde el host. Ya tienes la base sobre la que se construirá el resto del proyecto BoochanV1.1.
+> > VM arrancada + IP correcta en las dos tarjetas + salida a Internet + ping desde el host. Ya tienes la base sobre la que se construirá el resto del proyecto Bloque 3 (Windows en local).
 
 ---
 

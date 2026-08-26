@@ -10,7 +10,7 @@
 > [!help] Preguntas Críticas (Autoevaluación)
 > 1. ¿Por qué es fundamental que el servidor DNS del dominio sea el propio servidor?
 > 2. ¿Qué es un "ticket" de Kerberos y por qué evita enviar contraseñas por la red constantemente?
-> 3. Compara el proceso de aprovisionamiento de BoochanV1 (script `provision_boochan.sh`) con el de BoochanV1.1 (`Install-ADDSForest`). ¿Qué ventajas y qué desventajas tiene cada enfoque?
+> 3. Compara el proceso de aprovisionamiento de Bloque 2 (Ubuntu en local) (script `provision_boochan.sh`) con el de Bloque 3 (Windows en local) (`Install-ADDSForest`). ¿Qué ventajas y qué desventajas tiene cada enfoque?
 > 4. ¿Cuál es la diferencia entre el Realm (`BOOCHANLAB.LOCAL`) y el nombre NetBIOS (`BOOCHANLAB`) del dominio? ¿Cuándo se usa cada uno?
 > 5. 🔬 **Reto práctico:** Ejecuta `Resolve-DnsName _kerberos._tcp.BOOCHANLAB.LOCAL` en el servidor. Si el dominio está bien provisionado, ¿qué debería devolver? Si falla, ¿qué componente del sistema está fallando?
 > 6. 🔬 **Reto práctico:** Ejecuta `Get-ADUser -Filter *` en el servidor. ¿Qué usuarios ves, siendo que tú no has creado ninguno todavía? Localiza el usuario que empieza por `krbtgt` — busca en internet para qué sirve ese usuario en Kerberos y explícalo con tus palabras. Compara además la RAM libre actual con la que anotaste al final de la Fase 1.

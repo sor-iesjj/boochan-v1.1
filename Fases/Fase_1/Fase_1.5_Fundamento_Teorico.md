@@ -7,7 +7,7 @@
 
 ---
 
-> [!info] ¿Por qué ahora en local, si BoochanV2/V3 usaban la nube?
+> [!info] ¿Por qué ahora en local, si Bloque 4 (Azure y AWS) usaban la nube?
 > En la nube "alquilas" una porción de un superordenador de Microsoft o Amazon. En local, **tú eres el superordenador**: tu portátil ejecuta un motor de virtualización (Hyper-V) que reparte su propia CPU, RAM y disco entre tu sistema operativo normal (el **host**, anfitrión) y uno o varios ordenadores virtuales (los **guest**, invitados). El concepto de "servidor" es exactamente el mismo — solo cambia dónde vive físicamente.
 
 > [!abstract] 1. Hyper-V: ¿Tipo 1 o Tipo 2? El matiz que nadie te cuenta
@@ -29,7 +29,7 @@
 > - Este itinerario instala más adelante el rol **AD DS** (Active Directory Domain Services), que junto con DNS integrado necesita margen de sobra para no ir a trompicones.
 > - Es mejor una VM modesta que arranca sin problemas, que una VM "de lujo" que deja el portátil congelado y no puedes ni escribir el siguiente comando.
 >
-> **Por eso en BoochanV1.1 usamos 4096 MB (4 GB) de RAM desde el principio** — no partimos de 2 GB como en la versión Ubuntu, porque con Windows Server + Desktop Experience esa cifra se queda corta casi de inmediato y tendrías que subirla en la Fase 2 de todos modos.
+> **Por eso en Bloque 3 (Windows en local) usamos 4096 MB (4 GB) de RAM desde el principio** — no partimos de 2 GB como en la versión Ubuntu, porque con Windows Server + Desktop Experience esa cifra se queda corta casi de inmediato y tendrías que subirla en la Fase 2 de todos modos.
 
 > [!note] 4. Redes Virtuales de Hyper-V — la parte más nueva para ti
 > Hyper-V permite conectar cada tarjeta de red virtual de la VM a distintos **conmutadores virtuales (vSwitches)**. Para este proyecto usamos dos, y es importante que entiendas la diferencia (nadie te lo ha explicado antes, así que vamos con un ejemplo sencillo):
@@ -45,7 +45,7 @@
 > **Por qué usamos las dos a la vez:** la VM necesita **ambos** conmutadores simultáneamente. El `Default Switch` le da Internet (para activar Windows, descargar actualizaciones...). El interno `vSwitch-BOOCHANLAB` le da una red privada y estable donde, más adelante, también conectarás la VM cliente de Windows 11 — así servidor y cliente se ven entre sí, sin exponer nada a la red Wi-Fi del instituto.
 
 > [!important] 5. ¿Por qué un dominio `.LOCAL` y no un dominio real de Internet?
-> En BoochanV2/V3 usabais un dominio real (`BOOCHAN.SPACE`) porque el servidor tenía IP pública y, en teoría, podría ser accedido desde Internet. Aquí no: tu servidor **vive dentro de tu portátil**, en una red privada e invisible desde fuera. Un dominio de Active Directory privado **no necesita ser resoluble en Internet** — de hecho, usar terminaciones reservadas como `.LOCAL` es una práctica estándar en redes internas de empresa, precisamente para dejar claro que ese nombre nunca debe salir a Internet ni intentar registrarse como dominio público. Por eso, en todo el itinerario BoochanV1.1 usaremos:
+> En Bloque 4 (Azure y AWS) usabais un dominio real (`BOOCHAN.SPACE`) porque el servidor tenía IP pública y, en teoría, podría ser accedido desde Internet. Aquí no: tu servidor **vive dentro de tu portátil**, en una red privada e invisible desde fuera. Un dominio de Active Directory privado **no necesita ser resoluble en Internet** — de hecho, usar terminaciones reservadas como `.LOCAL` es una práctica estándar en redes internas de empresa, precisamente para dejar claro que ese nombre nunca debe salir a Internet ni intentar registrarse como dominio público. Por eso, en todo el itinerario Bloque 3 (Windows en local) usaremos:
 > - **Nombre NetBIOS:** `BOOCHANLAB`
 > - **Realm (dominio completo):** `BOOCHANLAB.LOCAL`
 >
@@ -54,7 +54,7 @@
 > [!important] 6. Windows Server 2025: ¿Desktop Experience o Server Core?
 > Al instalar Windows Server 2025, el asistente te pregunta si quieres la versión **con interfaz gráfica (Desktop Experience)** o la versión **Server Core** (sin escritorio, solo línea de comandos y PowerShell, como si fuera "el Ubuntu Server de Windows").
 >
-> Server Core es la opción que usan la mayoría de administradores profesionales en producción, porque consume menos recursos y tiene menos superficie de ataque. **Pero en BoochanV1.1 vamos a instalar Desktop Experience**, y hay una razón pedagógica clara: es tu primera vez administrando Active Directory de forma nativa (sin Samba de por medio), y necesitas poder abrir herramientas gráficas como `Administrador del servidor`, `Usuarios y equipos de Active Directory` o el `Administrador de DNS` para **ver** la estructura del dominio mientras aprendes, no solo intuirla desde una consola en negro. Una vez domines los conceptos con la interfaz gráfica, en un curso más avanzado (o por tu cuenta) tendría mucho sentido repetir el itinerario en Server Core.
+> Server Core es la opción que usan la mayoría de administradores profesionales en producción, porque consume menos recursos y tiene menos superficie de ataque. **Pero en Bloque 3 (Windows en local) vamos a instalar Desktop Experience**, y hay una razón pedagógica clara: es tu primera vez administrando Active Directory de forma nativa (sin Samba de por medio), y necesitas poder abrir herramientas gráficas como `Administrador del servidor`, `Usuarios y equipos de Active Directory` o el `Administrador de DNS` para **ver** la estructura del dominio mientras aprendes, no solo intuirla desde una consola en negro. Una vez domines los conceptos con la interfaz gráfica, en un curso más avanzado (o por tu cuenta) tendría mucho sentido repetir el itinerario en Server Core.
 
 ### 📖 Diccionario de Conceptos Clave
 
@@ -69,7 +69,7 @@
 > - **Default Switch:** El conmutador externo que Hyper-V crea automáticamente al activarse, con NAT y DHCP ya configurados para dar Internet a las VMs sin tocar nada.
 > - **Conmutador Interno (Internal Switch):** Un conmutador virtual que conecta al host con las VMs en una red privada, sin salida a Internet ni a la red física del instituto.
 > - **NetBIOS / Realm:** El "nombre corto" (NetBIOS, máx. 15 caracteres, en mayúsculas) y el "nombre completo" (Realm, tipo dominio de Internet) que identifican a un dominio Active Directory.
-> - **AD DS (Active Directory Domain Services):** El rol nativo de Windows Server que convierte al servidor en un controlador de dominio. Es el equivalente "de casa" a lo que en BoochanV1 (Ubuntu) hacía Samba AD DC de forma no nativa.
+> - **AD DS (Active Directory Domain Services):** El rol nativo de Windows Server que convierte al servidor en un controlador de dominio. Es el equivalente "de casa" a lo que en Bloque 2 (Ubuntu en local) (Ubuntu) hacía Samba AD DC de forma no nativa.
 
 ---
 

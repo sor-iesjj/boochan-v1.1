@@ -1,4 +1,4 @@
-# BoochanV1.1 — Proyecto Boochan (SOR · 2.º SMR)
+# Bloque 3 (Windows en local) — Proyecto Boochan (SOR · 2.º SMR)
 
 > **Autor y propietario:** © 2026 **Pedro Navarro Miralles** — IES Jorge Juan (Alicante)
 > **Módulo:** Sistemas Operativos en Red (SOR) · 2.º Curso SMR
@@ -6,7 +6,7 @@
 
 Itinerario práctico de **8 fases + auditoría final** en el que construyes una infraestructura de servidor completa (Controlador de Dominio, VPN, cuotas, permisos y cliente Windows 11).
 
-**Esta versión (BoochanV1.1):** Windows Server 2025 + AD DS nativo — **VM local (Hyper-V)**.
+**Esta versión (Bloque 3 (Windows en local)):** Windows Server 2025 + AD DS nativo — **VM local (Hyper-V)**.
 
 ---
 
@@ -21,7 +21,7 @@ Itinerario práctico de **8 fases + auditoría final** en el que construyes una 
 4. A medida que avances y hagas cambios, súbelos a **tu** repositorio:
    ```bash
    git add .
-   git commit -m "Mis avances en BoochanV1.1"
+   git commit -m "Mis avances en Bloque 3 (Windows en local)"
    git push
    ```
 

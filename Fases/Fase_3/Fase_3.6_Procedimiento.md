@@ -16,7 +16,7 @@
 > 2. Descarga el instalador oficial para Windows (`.msi`) y ejecútalo con permisos de administrador, aceptando las opciones por defecto.
 > 3. Al terminar, se abrirá la aplicación **WireGuard** con una lista vacía de túneles.
 >
-> Tienes dos caminos igual de válidos para generar las llaves del servidor: la interfaz gráfica o la línea de comandos. Usaremos la línea de comandos para mantener el paralelismo con BoochanV1 y facilitar la automatización:
+> Tienes dos caminos igual de válidos para generar las llaves del servidor: la interfaz gráfica o la línea de comandos. Usaremos la línea de comandos para mantener el paralelismo con Bloque 2 (Ubuntu en local) y facilitar la automatización:
 > ```powershell
 > # Crea la carpeta de configuración si no existe
 > New-Item -ItemType Directory -Path "C:\WireGuard" -Force
@@ -104,7 +104,7 @@
 > > Detalle: [[Fase_3.7_Resolucion_Problemas]].
 >
 > > [!important] 💡 ¿Y el `Endpoint`? Aquí es distinto a la versión cloud
-> > En BoochanV2/V3 el `Endpoint` era la IP pública del servidor en internet. Aquí, como todo vive dentro de Hyper-V, el `Endpoint` es simplemente la IP del **conmutador interno** del servidor: `10.10.10.10:51820`. El `PersistentKeepalive` sigue siendo una buena práctica a mantener (evita que ciertos firewalls o el propio sistema operativo den por "muerta" una conexión inactiva), aunque en una red local su necesidad real sea menor que atravesando el NAT de un proveedor cloud.
+> > En Bloque 4 (Azure y AWS) el `Endpoint` era la IP pública del servidor en internet. Aquí, como todo vive dentro de Hyper-V, el `Endpoint` es simplemente la IP del **conmutador interno** del servidor: `10.10.10.10:51820`. El `PersistentKeepalive` sigue siendo una buena práctica a mantener (evita que ciertos firewalls o el propio sistema operativo den por "muerta" una conexión inactiva), aunque en una red local su necesidad real sea menor que atravesando el NAT de un proveedor cloud.
 
 > [!example] Paso 4: Intercambio de Llaves y Activación
 > Vuelve al servidor y completa el archivo `wg0.conf` con la llave pública del cliente que anotaste en el Paso 3:

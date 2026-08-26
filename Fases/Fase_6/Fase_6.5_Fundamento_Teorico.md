@@ -11,7 +11,7 @@
 > La gestión de cuotas de disco es vital para evitar la "Denegación de Servicio" por llenado de disco. Si un usuario (o un atacante) llena todo el volumen del sistema, los registros de eventos no podrán escribirse y los servicios del servidor pueden empezar a fallar de forma impredecible.
 
 > [!tip] 2. Cuota Directa sobre NTFS (sin discos virtuales)
-> En **BoochanV1** (Ubuntu + Samba), las cuotas se implementaban con **Loop Devices**: archivos `.img` que actuaban como discos duros independientes formateados en ext4, montados como si fueran particiones reales. Era un rodeo necesario porque el ext4 clásico de Linux no siempre ofrece cuotas de carpeta sencillas de administrar.
+> En **Bloque 2 (Ubuntu en local)** (Ubuntu + Samba), las cuotas se implementaban con **Loop Devices**: archivos `.img` que actuaban como discos duros independientes formateados en ext4, montados como si fueran particiones reales. Era un rodeo necesario porque el ext4 clásico de Linux no siempre ofrece cuotas de carpeta sencillas de administrar.
 > En **Windows Server con FSRM**, ese rodeo desaparece: FSRM aplica el límite **directamente sobre la carpeta** del volumen NTFS real, sin necesidad de crear ningún "disco falso dentro del disco". Sigue siendo una barrera física e infranqueable —NTFS rechaza la escritura en cuanto se alcanza el límite—, pero la implementación es mucho más simple: no hay que crear archivos `.img`, no hay que formatearlos, y no hay ninguna entrada equivalente al `fstab` que pueda romper el arranque del servidor si te equivocas.
 
 ### 📖 Diccionario de Conceptos Clave

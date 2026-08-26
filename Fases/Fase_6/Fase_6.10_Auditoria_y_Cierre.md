@@ -8,7 +8,7 @@
 ---
 
 > [!caution] 🛑 Auditoría de Persistencia (RA.04)
-> **Diferencia crítica con Samba:** en BoochanV1, si el alumno olvidaba la opción `loop` en `/etc/fstab`, el servidor podía no arrancar tras un `reboot`. En FSRM, la cuota se almacena en la base de datos interna del propio servicio `SrmSvc`, no en un archivo de configuración editable por el alumno — por lo que ese riesgo concreto de "romper el arranque" desaparece.
+> **Diferencia crítica con Samba:** en Bloque 2 (Ubuntu en local), si el alumno olvidaba la opción `loop` en `/etc/fstab`, el servidor podía no arrancar tras un `reboot`. En FSRM, la cuota se almacena en la base de datos interna del propio servicio `SrmSvc`, no en un archivo de configuración editable por el alumno — por lo que ese riesgo concreto de "romper el arranque" desaparece.
 
 > [!success] 🏁 Punto de Control (Antes de seguir)
 > - [ ] ¿Aparecen ambas cuotas al ejecutar `Get-FsrmQuota -Path "C:\ShareData\*"`?

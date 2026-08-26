@@ -1,9 +1,9 @@
-# 🚨 Guía de Errores y Resolución — Proyecto BoochanV1.1 (Hyper-V / Windows Server 2025)
+# 🚨 Guía de Errores y Resolución — Proyecto Bloque 3 (Windows en local) (Hyper-V / Windows Server 2025)
 
 > [!info] Cómo usar esta guía
 > Este documento recoge todos los errores conocidos organizados por fase. Cada error tiene un código único (`Fase.Número`). Si algo no funciona, localiza la fase en la que estás, busca el error que más se parece a lo que ves en pantalla y sigue el procedimiento paso a paso.
 >
-> A diferencia de BoochanV2/V3 (donde el rescate de un servidor bloqueado pasaba por la consola web de Azure/AWS), en BoochanV1.1 **siempre tienes la ventana de la VM en Hyper-V Manager como último recurso**: aunque se rompa la red, el firewall o el acceso remoto, puedes iniciar sesión directamente desde `Conectar...` con el usuario y contraseña locales/de dominio. Es la gran ventaja de trabajar en local.
+> A diferencia de Bloque 4 (Azure y AWS) (donde el rescate de un servidor bloqueado pasaba por la consola web de Azure/AWS), en Bloque 3 (Windows en local) **siempre tienes la ventana de la VM en Hyper-V Manager como último recurso**: aunque se rompa la red, el firewall o el acceso remoto, puedes iniciar sesión directamente desde `Conectar...` con el usuario y contraseña locales/de dominio. Es la gran ventaja de trabajar en local.
 
 ---
 
@@ -280,7 +280,7 @@ Estos problemas pueden aparecer en cualquier fase porque son de la capa de virtu
 > Al intentar levantar el túnel desde el cliente, si el `Endpoint` del fichero de configuración está mal escrito.
 
 > [!example] Resolución
-> Recuerda que en BoochanV1.1 el `Endpoint` **no** es una IP pública de internet, sino la IP del **conmutador interno** del servidor:
+> Recuerda que en Bloque 3 (Windows en local) el `Endpoint` **no** es una IP pública de internet, sino la IP del **conmutador interno** del servidor:
 > ```ini
 > Endpoint = 10.10.10.10:51820
 > ```
@@ -616,7 +616,7 @@ Estos problemas pueden aparecer en cualquier fase porque son de la capa de virtu
 > Si estás conectado por RDP o PowerShell remoto desde una IP que no está dentro de `10.10.10.0/24` ni `10.20.20.0/24` (por ejemplo, si te conectaste directamente desde el host sin pasar por `vSwitch-BOOCHANLAB` ni por el túnel) y aplicas la política de bloqueo por defecto en el perfil de Dominio.
 
 > [!caution] ¿Hay que preocuparse?
-> **Sí**, aunque en BoochanV1.1 el rescate siempre está disponible: puedes recuperar el acceso abriendo la ventana **`Conectar...`** de la VM en Hyper-V Manager e iniciando sesión localmente, sin depender de ningún mecanismo de red.
+> **Sí**, aunque en Bloque 3 (Windows en local) el rescate siempre está disponible: puedes recuperar el acceso abriendo la ventana **`Conectar...`** de la VM en Hyper-V Manager e iniciando sesión localmente, sin depender de ningún mecanismo de red.
 
 > [!example] Resolución
 > 1. Abre la ventana de la VM `WindowsServer` en Hyper-V Manager (`Conectar...`) e inicia sesión con el `Administrator` del dominio.
@@ -645,4 +645,4 @@ Estos problemas pueden aparecer en cualquier fase porque son de la capa de virtu
 
 ---
 
-*Proyecto BoochanV1.1 — Curso 2025/2026*
+*Proyecto Bloque 3 (Windows en local) — Curso 2025/2026*
